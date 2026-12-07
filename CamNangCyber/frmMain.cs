@@ -740,6 +740,7 @@ namespace TuDienChuyenNganhCyberSecurity
             }
             if (isSearching)
             {
+                //không lưu vị trí tránh lỗi hiển thị khi reload dữ liệu, vị trí có thể nằm ngoài trang hiện tại, nên không lưu vị trí ở đây nữa
                 btnLuu.Enabled = true;
                 cmbTuDayDu.Visible = cmbTuVietTat.Visible = false;
                 DataRowView row = bds_dscmb[bds_dscmb.Position] as DataRowView;
@@ -752,7 +753,7 @@ namespace TuDienChuyenNganhCyberSecurity
             else
             {
                 isUpdate = true;
-                position = bds_dstu.Position;
+                position = bds_dstu.Position; //lưu vị trí
                 DataRowView row = bds_dstu[bds_dstu.Position] as DataRowView;
                 tuviettat = txtTuVietTat.Text = row["TUVIETTAT"].ToString().Trim();
                 tudaydu = txtTuDayDu.Text = row["TUDAYDU"].ToString().Trim();
@@ -962,7 +963,22 @@ namespace TuDienChuyenNganhCyberSecurity
                 MessageBox.Show("Đang ở chế độ cập nhật. Vui lòng hoàn tất hoặc hủy bỏ trước khi xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ này không? Hành động này không thể hoàn tác!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            long id = -1;
+            string tuviettat = "";
+            //nếu đang tra cứu thì lấy id từ bds_dscmb, còn không thì lấy từ bds_dstu
+            if (isSearching)
+            {
+                DataRowView row = bds_dscmb[bds_dscmb.Position] as DataRowView;
+                id = Convert.ToInt64(row["ID"]);
+                tuviettat = row["TUVIETTAT"].ToString();
+            }
+            else 
+            {
+                DataRowView row = bds_dstu[bds_dstu.Position] as DataRowView;
+                id = Convert.ToInt64(row["ID"]);
+                tuviettat = row["TUVIETTAT"].ToString();
+            }
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ '" + tuviettat + "' này không? Hành động này không thể hoàn tác!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 try
                 {
@@ -984,16 +1000,16 @@ namespace TuDienChuyenNganhCyberSecurity
                             }
                             // Nếu ở các bản ghi không phải đầu tiên thì lùi về bản ghi trước đó
                             else
-                            {
-                                position = bds_dstu.Position - 1;
+                            {   //nếu đang tra cứu thì đưa con trỏ trong dgv về đầu, không nên cập nhật position = bds_dstu.Position - 1 vì có thể vị trí đó không còn tồn tại trong danh sách sau khi xóa
+                                if (isSearching) position = 0;
+                                else position = bds_dstu.Position - 1;
                             }
-                            DataRowView row = bds_dstu[bds_dstu.Position] as DataRowView;
-                            cmd.Parameters.AddWithValue("@ID", row["ID"]);
+                            cmd.Parameters.AddWithValue("@ID", id);
                             cmd.ExecuteNonQuery();
                         }
                     }
                     modifiedCount++;
-                    MessageBox.Show("Xóa từ thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Xóa từ '" + tuviettat + "' thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Reload();
                 }
                 catch (SQLiteException ex)
@@ -1520,6 +1536,10 @@ namespace TuDienChuyenNganhCyberSecurity
                 {
                     if (isUpdate) //dang hieu chinh khi tim
                     {
+                        if (MessageBox.Show("Bạn có chắc chắn muốn thoát khỏi chế độ hiện tại không? Mọi thay đổi chưa lưu sẽ bị mất.", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                        {
+                            return;
+                        }
                         txtGhiChu.ReadOnly = true;
                         txtNoiDung.ReadOnly = true;
                         txtNoiDung.BackColor = txtGhiChu.BackColor = SystemColors.GradientInactiveCaption;
@@ -1547,6 +1567,10 @@ namespace TuDienChuyenNganhCyberSecurity
                 }
                 else if (isAdd)
                 {
+                    if (MessageBox.Show("Bạn có chắc chắn muốn thoát khỏi chế độ hiện tại không? Mọi thay đổi chưa lưu sẽ bị mất.", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                    {
+                        return;
+                    }
                     e.SuppressKeyPress = true;
                     if (cmbKhoaHoc.SelectedIndex > 0) //nếu đang lọc thì giữ nguyên cấu hình lọc
                     {
@@ -1573,6 +1597,10 @@ namespace TuDienChuyenNganhCyberSecurity
                 }
                 else if (isUpdate)
                 {
+                    if (MessageBox.Show("Bạn có chắc chắn muốn thoát khỏi chế độ hiện tại không? Mọi thay đổi chưa lưu sẽ bị mất.", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                    {
+                        return;
+                    }
                     e.SuppressKeyPress = true;
                     if (cmbKhoaHoc.SelectedIndex > 0) //nếu đang lọc thì giữ nguyên cấu hình lọc
                     {
