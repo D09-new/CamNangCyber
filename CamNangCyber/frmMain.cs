@@ -618,13 +618,13 @@ namespace TuDienChuyenNganhCyberSecurity
                         }
                     }
                     DisplayPage(currentPage);
+                    // Nếu vị trí hiện tại vượt quá số lượng dòng dữ liệu, đặt lại vị trí về dòng cuối cùng
+                    if (position >= bds_dstu.Count)
+                    {
+                        position = bds_dstu.Count - 1;
+                    }
                     if (position != -1 && bds_dstu[position] != null)
                     {
-                        // Nếu vị trí hiện tại vượt quá số lượng dòng dữ liệu, đặt lại vị trí về dòng cuối cùng
-                        if (position >= bds_dstu.Count)
-                        {
-                            position = bds_dstu.Count - 1;
-                        }
                         DataRowView row = bds_dstu[position] as DataRowView;
                         cmbLinhVuc1.SelectedValue = row["LinhVuc"];
                         GanNoiDungRichTextBox(txtNoiDung, row["NoiDung"]);
