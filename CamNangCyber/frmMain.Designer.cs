@@ -702,7 +702,7 @@
             btnLastPage.Font = new Font("Times New Roman", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLastPage.ImageIndex = 12;
             btnLastPage.ImageList = imageList1;
-            btnLastPage.Location = new Point(484, 5);
+            btnLastPage.Location = new Point(513, 5);
             btnLastPage.Name = "btnLastPage";
             btnLastPage.Size = new Size(29, 29);
             btnLastPage.TabIndex = 100;
@@ -716,7 +716,7 @@
             btnNextPage.Font = new Font("Times New Roman", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnNextPage.ImageIndex = 13;
             btnNextPage.ImageList = imageList1;
-            btnNextPage.Location = new Point(449, 5);
+            btnNextPage.Location = new Point(478, 5);
             btnNextPage.Name = "btnNextPage";
             btnNextPage.Size = new Size(29, 29);
             btnNextPage.TabIndex = 100;
@@ -730,7 +730,7 @@
             btnPrePage.Font = new Font("Times New Roman", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPrePage.ImageIndex = 14;
             btnPrePage.ImageList = imageList1;
-            btnPrePage.Location = new Point(338, 5);
+            btnPrePage.Location = new Point(307, 5);
             btnPrePage.Name = "btnPrePage";
             btnPrePage.Size = new Size(29, 29);
             btnPrePage.TabIndex = 100;
@@ -744,7 +744,7 @@
             btnFirstPage.Font = new Font("Times New Roman", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnFirstPage.ImageIndex = 11;
             btnFirstPage.ImageList = imageList1;
-            btnFirstPage.Location = new Point(303, 5);
+            btnFirstPage.Location = new Point(272, 5);
             btnFirstPage.Name = "btnFirstPage";
             btnFirstPage.Size = new Size(29, 29);
             btnFirstPage.TabIndex = 100;
@@ -757,9 +757,9 @@
             txtPage.Anchor = AnchorStyles.None;
             txtPage.BackColor = SystemColors.Window;
             txtPage.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtPage.Location = new Point(375, 5);
+            txtPage.Location = new Point(342, 5);
             txtPage.Name = "txtPage";
-            txtPage.Size = new Size(66, 30);
+            txtPage.Size = new Size(130, 30);
             txtPage.TabIndex = 100;
             txtPage.TextAlign = HorizontalAlignment.Center;
             txtPage.KeyDown += txtPage_KeyDown;

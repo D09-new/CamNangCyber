@@ -620,6 +620,11 @@ namespace TuDienChuyenNganhCyberSecurity
                     DisplayPage(currentPage);
                     if (position != -1 && bds_dstu[position] != null)
                     {
+                        // Nếu vị trí hiện tại vượt quá số lượng dòng dữ liệu, đặt lại vị trí về dòng cuối cùng
+                        if (position >= bds_dstu.Count)
+                        {
+                            position = bds_dstu.Count - 1;
+                        }
                         DataRowView row = bds_dstu[position] as DataRowView;
                         cmbLinhVuc1.SelectedValue = row["LinhVuc"];
                         GanNoiDungRichTextBox(txtNoiDung, row["NoiDung"]);
@@ -978,7 +983,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 id = Convert.ToInt64(row["ID"]);
                 tuviettat = row["TUVIETTAT"].ToString();
             }
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ '" + tuviettat + "' này không? Hành động này không thể hoàn tác!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ '" + tuviettat + "' không? \nHành động này không thể hoàn tác!!!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 try
                 {
