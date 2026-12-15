@@ -452,7 +452,7 @@ namespace TuDienChuyenNganhCyberSecurity
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
             //Nếu không có thay đổi thì không làm gì cả
-            if(modifiedCount == 0)
+            if (modifiedCount == 0)
             {
                 return;
             }
@@ -472,7 +472,7 @@ namespace TuDienChuyenNganhCyberSecurity
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
                     );
-                    
+
                 }
                 else
                 {
@@ -495,14 +495,14 @@ namespace TuDienChuyenNganhCyberSecurity
             // 3. Nếu người dùng chọn No thì chỉ thoát và không backup dữ liệu, không làm gì, tự đóng
             else if (result == DialogResult.No)
             {
-                
+
             }
             // 4. Nếu người dùng chọn Cancel thì hủy đóng form
             else
             {
                 e.Cancel = true; // Hủy đóng form
                 this.Enabled = true; // Kích hoạt lại form chính
-            } 
+            }
         }
 
         private void Reload()
@@ -718,10 +718,10 @@ namespace TuDienChuyenNganhCyberSecurity
                 txtBuoiHoc.Clear();
             }
             isAdd = true;
-            if(bds_dstu.Count > 0 && bds_dstu.Position !=-1)
+            if (bds_dstu.Count > 0 && bds_dstu.Position != -1)
             {
                 position = bds_dstu.Position;
-            }   
+            }
             btnThem.BackColor = Color.Aquamarine;
             panelLoc.Visible = dgvDSTU.Enabled = btnTraCuu.Enabled = btnCapNhat.Enabled = btnTaiLai.Enabled = btnXoa.Enabled = btnThoat.Enabled = false;
             txtGhiChu.ReadOnly = false;
@@ -977,13 +977,13 @@ namespace TuDienChuyenNganhCyberSecurity
                 id = Convert.ToInt64(row["ID"]);
                 tuviettat = row["TUVIETTAT"].ToString();
             }
-            else 
+            else
             {
                 DataRowView row = bds_dstu[bds_dstu.Position] as DataRowView;
                 id = Convert.ToInt64(row["ID"]);
                 tuviettat = row["TUVIETTAT"].ToString();
             }
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ '" + tuviettat + "' không? \nHành động này không thể hoàn tác!!!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa từ >>[ " + tuviettat + " ]<< không? \nHành động này không thể hoàn tác!!!", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
                 try
                 {
@@ -993,7 +993,7 @@ namespace TuDienChuyenNganhCyberSecurity
                         string query = "DELETE FROM TUDIEN WHERE ID = @ID";
                         using (SQLiteCommand cmd = new SQLiteCommand(query, connection))
                         {
-                            if(bds_dstu.Count <= 1) // Nếu chỉ còn 1 bản ghi, sau khi xóa sẽ không còn bản ghi nào, nên đặt position = -1
+                            if (bds_dstu.Count <= 1) // Nếu chỉ còn 1 bản ghi, sau khi xóa sẽ không còn bản ghi nào, nên đặt position = -1
                             {
                                 position = -1;
                             }
@@ -1212,7 +1212,7 @@ namespace TuDienChuyenNganhCyberSecurity
             {
                 if (dlg.ShowDialog() != DialogResult.Cancel)
                 {
-                    btnShowColor.BackColor= dlg.Color; //lưu màu để tái sử dụng khi cần
+                    btnShowColor.BackColor = dlg.Color; //lưu màu để tái sử dụng khi cần
                     ChangeColor(dlg.Color);
                 }
             }
@@ -1699,13 +1699,13 @@ namespace TuDienChuyenNganhCyberSecurity
             }
             if (dgvDSTU.ContainsFocus)
             {
-                if(e.KeyCode == Keys.Left)
+                if (e.KeyCode == Keys.Left)
                 {
                     e.SuppressKeyPress = true;
                     btnPrePage_Click(sender, e);
                     e.Handled = true;
                 }
-                else if(e.KeyCode == Keys.Right)
+                else if (e.KeyCode == Keys.Right)
                 {
                     e.SuppressKeyPress = true;
                     btnNextPage_Click(sender, e);
@@ -1950,51 +1950,51 @@ namespace TuDienChuyenNganhCyberSecurity
 
         private void cmbFrom_Leave(object sender, EventArgs e)
         {
-            //Kiểm tra ràng buộc dữ liệu ở ô cmbTo
-            if (int.TryParse(cmbTo.Text, out int result) && result < 1)
+            if (int.TryParse(cmbFrom.Text, out int result1))
             {
-                cmbTo.SelectedValue = "1";
-                cmbTo.Focus();
-                cmbTo.SelectionStart = cmbTo.Text.Length; // Đặt con trỏ ở cuối
-            }
-            else if (result > buoiHocMax)
-            {
-                cmbTo.SelectedValue = buoiHocMax.ToString();
-                cmbTo.Focus();
-                cmbTo.SelectionStart = cmbTo.Text.Length; // Đặt con trỏ ở cuối
-            }
-            else if (cmbTo.Text.Trim() == "") //chuỗi rỗng
-            {
-                if (int.TryParse(cmbFrom.Text, out int value)) //nếu cmbFrom có giá trị hợp lệ thì gán cho cmbTo
+                int cmbToValue = int.TryParse(cmbTo.Text, out int toVal) ? toVal : 0;
+                if (result1 > buoiHocMax)
                 {
-                    cmbTo.SelectedValue = value.ToString();
+                    cmbFrom.SelectedValue = buoiHocMax.ToString().Trim();
                 }
-                else //nếu không thì để giá trị mặc định
+                else if(!Program.ComboBoxCoGiaTri(cmbFrom, "BUOIHOC", cmbFrom.Text.Trim()))
                 {
-                    cmbTo.SelectedIndex = 0;
+                    cmbFrom.SelectedIndex = 0;
+                    cmbFrom.Focus();
+                    cmbFrom.SelectionStart = cmbFrom.Text.Length; // Đặt con trỏ ở cuối
+                }
+                if (cmbToValue < result1)
+                {
+                    cmbTo.SelectedValue = cmbFrom.Text.Trim(); //Tự động cập nhật cmbTo
+                    cmbTo.Focus();
+                    cmbTo.SelectionStart = cmbTo.Text.Length; // Đặt con trỏ ở cuối
                 }
             }
-            //kiểm tra ràng buộc dữ liệu ở ô cmbFrom
-            if (int.TryParse(cmbFrom.Text, out int result1) && result1 < 1)
-            {
-                cmbFrom.SelectedValue = "1";
-                cmbFrom.Focus();
-                cmbFrom.SelectionStart = cmbFrom.Text.Length; // Đặt con trỏ ở cuối
-            }
-            else if (result1 == buoiHocMax)
-            {
-                cmbTo.SelectedValue = buoiHocMax.ToString(); //Tự động cập nhật cmbTo
-                cmbTo.SelectionStart = cmbTo.Text.Length; // Đặt con trỏ ở cuối
-            }
-            else if (result1 > buoiHocMax)
-            {
-                cmbFrom.SelectedValue = buoiHocMax.ToString();
-                cmbFrom.Focus();
-                cmbFrom.SelectionStart = cmbFrom.Text.Length; // Đặt con trỏ ở cuối
-            }
-            else if (cmbFrom.Text.Trim() == "")
+            else
             {
                 cmbFrom.SelectedIndex = 0;
+                cmbFrom.Focus();
+                cmbFrom.SelectionStart = cmbFrom.Text.Length; // Đặt con trỏ ở cuối
+            }
+        }
+
+        private void cmbTo_Leave(object sender, EventArgs e)
+        {
+            if (int.TryParse(cmbTo.Text, out int result))
+            {
+                if (result > buoiHocMax)
+                {
+                    cmbTo.SelectedValue = buoiHocMax.ToString().Trim();
+                }
+                else if (!Program.ComboBoxCoGiaTri(cmbTo, "BUOIHOC", cmbTo.Text.Trim()))
+                {
+                    cmbTo.SelectedIndex = cmbFrom.SelectedIndex;
+                }
+                //Cho phép cmbTo có giá trị nhỏ hơn cmbFrom => bắt lỗi khi nhấn nút lọc
+            }    
+            else
+            {
+                cmbTo.SelectedIndex = cmbFrom.SelectedIndex; //Tự động cập nhật cmbTo
             }
         }
 
@@ -2013,7 +2013,7 @@ namespace TuDienChuyenNganhCyberSecurity
             int toValue = int.Parse(cmbTo.SelectedValue.ToString());
             if (fromValue > toValue)
             {
-                MessageBox.Show("Giá trị 'Từ buổi học' phải nhỏ hơn hoặc bằng 'Đến buổi học'. Vui lòng chọn lại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Giá trị [Đến buổi học] không được nhỏ hơn [Từ buổi học]. Vui lòng chọn lại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 cmbTo.SelectedValue = cmbFrom.SelectedValue;
                 cmbTo.Focus();
                 return;
@@ -2041,6 +2041,5 @@ namespace TuDienChuyenNganhCyberSecurity
             }
         }
 
-        
     }
 }
