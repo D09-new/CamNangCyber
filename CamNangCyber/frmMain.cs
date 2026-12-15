@@ -1965,7 +1965,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 }
                 if (cmbToValue < result1)
                 {
-                    cmbTo.SelectedValue = cmbFrom.Text.Trim(); //Tự động cập nhật cmbTo
+                    cmbTo.SelectedValue = cmbFrom.Text.Trim(); //Tự động cập nhật cmbTo.
                     cmbTo.Focus();
                     cmbTo.SelectionStart = cmbTo.Text.Length; // Đặt con trỏ ở cuối
                 }
