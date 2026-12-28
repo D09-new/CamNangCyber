@@ -707,6 +707,7 @@ namespace TuDienChuyenNganhCyberSecurity
             }
             if (!isAdd)
             {
+                isAdd = true;
                 position = bds_dstu.Position;
                 txtNoiDung.Clear();
                 txtGhiChu.Clear();
@@ -717,7 +718,6 @@ namespace TuDienChuyenNganhCyberSecurity
                 cmbKhoaHoc1.SelectedIndex = -1;
                 txtBuoiHoc.Clear();
             }
-            isAdd = true;
             if (bds_dstu.Count > 0 && bds_dstu.Position != -1)
             {
                 position = bds_dstu.Position;
@@ -753,7 +753,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 tudaydu = txtTuDayDu.Text = row["TUDAYDU"].ToString().Trim();
                 cmbLinhVuc1.SelectedValue = row["LINHVUC"];
                 txtBuoiHoc.Text = (row["BUOIHOC"] == null || row["BUOIHOC"] == DBNull.Value) ? "" : row["BUOIHOC"].ToString().Trim();
-                cmbKhoaHoc1.SelectedValue = (row["KHOAHOC"] == null || row["KHOAHOC"] == DBNull.Value) ? null : row["KHOAHOC"].ToString().Trim();
+                cmbKhoaHoc1.SelectedValue = (row["KHOAHOC"] == null || row["KHOAHOC"] == DBNull.Value) ? "--blank--" : row["KHOAHOC"].ToString().Trim();
             }
             else
             {
@@ -764,7 +764,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 tudaydu = txtTuDayDu.Text = row["TUDAYDU"].ToString().Trim();
                 cmbLinhVuc1.SelectedValue = row["LINHVUC"];
                 txtBuoiHoc.Text = (row["BUOIHOC"] == null || row["BUOIHOC"] == DBNull.Value) ? "" : row["BUOIHOC"].ToString().Trim();
-                cmbKhoaHoc1.SelectedValue = (row["KHOAHOC"] == null || row["KHOAHOC"] == DBNull.Value) ? null : row["KHOAHOC"].ToString().Trim();
+                cmbKhoaHoc1.SelectedValue = (row["KHOAHOC"] == null || row["KHOAHOC"] == DBNull.Value) ? "--blank--" : row["KHOAHOC"].ToString().Trim();
             }
             isUpdate = true;
             btnCapNhat.BackColor = Color.Aquamarine;
@@ -822,7 +822,7 @@ namespace TuDienChuyenNganhCyberSecurity
                                 cmd.Parameters.AddWithValue("@GHICHU", txtGhiChu.Text.Trim());
                             }
                             cmd.Parameters.AddWithValue("@LINHVUC", cmbLinhVuc1.Text.Trim());
-                            cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? DBNull.Value : cmbKhoaHoc1.Text.Trim());
+                            cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? "--blank--" : cmbKhoaHoc1.Text.Trim());
                             cmd.Parameters.AddWithValue("@BUOIHOC", string.IsNullOrWhiteSpace(txtBuoiHoc.Text) ? DBNull.Value : Convert.ToInt32(txtBuoiHoc.Text.Trim()));
                             cmd.ExecuteNonQuery();
                         }
@@ -894,7 +894,7 @@ namespace TuDienChuyenNganhCyberSecurity
                                     cmd.Parameters.AddWithValue("@GHICHU", txtGhiChu.Text.Trim());
                                 }
                                 cmd.Parameters.AddWithValue("@LINHVUC", cmbLinhVuc1.Text.Trim());
-                                cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? DBNull.Value : cmbKhoaHoc1.Text.Trim());
+                                cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? "--blank--" : cmbKhoaHoc1.Text.Trim());
                                 cmd.Parameters.AddWithValue("@BUOIHOC", string.IsNullOrWhiteSpace(txtBuoiHoc.Text) ? DBNull.Value : Convert.ToInt32(txtBuoiHoc.Text.Trim()));
                                 cmd.ExecuteNonQuery();
                             }
@@ -924,7 +924,7 @@ namespace TuDienChuyenNganhCyberSecurity
                                     cmd.Parameters.AddWithValue("@GHICHU", txtGhiChu.Text.Trim());
                                 }
                                 cmd.Parameters.AddWithValue("@LINHVUC", cmbLinhVuc1.Text.Trim());
-                                cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? DBNull.Value : cmbKhoaHoc1.Text.Trim());
+                                cmd.Parameters.AddWithValue("@KHOAHOC", string.IsNullOrWhiteSpace(cmbKhoaHoc1.Text) ? "--blank--" : cmbKhoaHoc1.Text.Trim());
                                 cmd.Parameters.AddWithValue("@BUOIHOC", string.IsNullOrWhiteSpace(txtBuoiHoc.Text) ? DBNull.Value : Convert.ToInt32(txtBuoiHoc.Text.Trim()));
                                 cmd.ExecuteNonQuery();
                             }
@@ -1814,7 +1814,7 @@ namespace TuDienChuyenNganhCyberSecurity
 
         private void cmbKhoaHoc_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (isLoading) return;
+            if (isLoading || isAdd || isUpdate) return;
             isLoading = true;
             if (cmbKhoaHoc.SelectedIndex != -1 && cmbKhoaHoc.SelectedValue != null)
             {
