@@ -1222,21 +1222,31 @@ namespace TuDienChuyenNganhCyberSecurity
         {
             // Đổi màu chữ của chính nút bấm để báo hiệu màu đang chọn
             //btnShowColor.BackColor = selectedColor;
-            if (txtGhiChu.SelectionLength > 0)
+            if (txtGhiChu.Focused)
             {
-                // Chỉ đổi màu đoạn văn bản đang được chọn
-                txtGhiChu.SelectionColor = selectedColor;
+                if (txtGhiChu.SelectionLength > 0)
+                {
+                    // Chỉ đổi màu đoạn văn bản đang được chọn
+                    txtGhiChu.SelectionColor = selectedColor;
+                }
+                else
+                {
+                    txtGhiChu.SelectionColor = selectedColor;
+                }
             }
-            else if (txtNoiDung.SelectionLength > 0)
+            if (txtNoiDung.Focused)
             {
+                if (txtNoiDung.SelectionLength > 0)
+                {
 
-                txtNoiDung.SelectionColor = selectedColor;
+                    txtNoiDung.SelectionColor = selectedColor;
+                }
+                else
+                {
+                    txtNoiDung.SelectionColor = selectedColor;
+                }
             }
-            else
-            {
-                // Nếu không bôi đen đoạn nào, màu này sẽ áp dụng cho các chữ gõ tiếp theo
-                txtNoiDung.SelectionColor = txtGhiChu.SelectionColor = selectedColor;
-            }
+            
         }
 
         private void btnShowColor_Click(object sender, EventArgs e)
