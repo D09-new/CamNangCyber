@@ -275,7 +275,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 cell.Click += (s, ev) =>
                 {
                     btnShowColor.BackColor = col; //Lưu lại màu đã chọn cho nút showcolor để tái sử dụng nếu cần
-                    ChangeColor(col);
+                    btnShowColor_Click(s, ev);
                     colorMenu.Close();
                 };
 
@@ -1213,7 +1213,7 @@ namespace TuDienChuyenNganhCyberSecurity
                 if (dlg.ShowDialog() != DialogResult.Cancel)
                 {
                     btnShowColor.BackColor = dlg.Color; //lưu màu để tái sử dụng khi cần
-                    ChangeColor(dlg.Color);
+                    btnShowColor_Click(sender, e);
                 }
             }
         }
@@ -1224,41 +1224,47 @@ namespace TuDienChuyenNganhCyberSecurity
             //btnShowColor.BackColor = selectedColor;
             if (txtGhiChu.Focused)
             {
-                if (txtGhiChu.SelectionLength > 0)
-                {
-                    // Chỉ đổi màu đoạn văn bản đang được chọn
                     txtGhiChu.SelectionColor = selectedColor;
-                }
-                else
-                {
-                    txtGhiChu.SelectionColor = selectedColor;
-                }
             }
             if (txtNoiDung.Focused)
             {
-                if (txtNoiDung.SelectionLength > 0)
-                {
 
                     txtNoiDung.SelectionColor = selectedColor;
-                }
-                else
-                {
-                    txtNoiDung.SelectionColor = selectedColor;
-                }
             }
             
         }
 
         private void btnShowColor_Click(object sender, EventArgs e)
         {
-            if (txtGhiChu.SelectionLength > 0)
+            if(targetRtb == txtGhiChu)
             {
-                // Chỉ đổi màu đoạn văn bản đang được chọn
                 txtGhiChu.SelectionColor = btnShowColor.BackColor;
+                txtGhiChu.Focus();
+                if (selectionLength > 0)
+                {
+
+                    txtGhiChu.SelectionStart = selectionStart + selectionLength;
+                    txtGhiChu.SelectionLength = 0;
+
+                }
+                else
+                {
+                    txtGhiChu.SelectionStart = selectionStart;
+                }
             }
-            if (txtNoiDung.SelectionLength > 0)
+            if(targetRtb == txtNoiDung)
             {
                 txtNoiDung.SelectionColor = btnShowColor.BackColor;
+                txtNoiDung.Focus();
+                if (selectionLength > 0)
+                {
+                    txtNoiDung.SelectionStart = selectionStart + selectionLength;
+                    txtNoiDung.SelectionLength = 0;
+                }
+                else
+                {
+                    txtNoiDung.SelectionStart = selectionStart;
+                }
             }
         }
 
